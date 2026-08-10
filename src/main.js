@@ -335,3 +335,28 @@ gsap.from("#style-upper-about", {
     scrub: true,
   },
 });
+
+
+let page3Tl = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".page-3-title",
+    start: "top top",
+    end: "+=100%",
+    pin: true,
+    scrub: true,
+  },
+});
+
+page3Tl
+  .to(".right-bg", {
+    scaleX: 1,
+    ease: "none",
+  })
+  .to(
+    ".skillDiv h1",
+    {
+      color: "black",
+      ease: "none",
+    },
+    0,
+  );
