@@ -1,5 +1,8 @@
 import "./style.css";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 let cursor = document.querySelector(".cursor");
 let nav = document.querySelector(".nav");
@@ -11,54 +14,76 @@ let logoText = document.querySelectorAll(".logo-txt");
 // let spanWeb = document.querySelector(".span-webdev");
 let navLinks = document.querySelector(".links");
 
+let marquee = document.querySelector(".marquee-section");
+
 //------------------------------------------------------------
 // 1. GSAP Timeline Animation
 //------------------------------------------------------------
 let tl = gsap.timeline({ paused: true });
 
 tl.from(logoText, {
-  y: 20,
+  y: -15,
   opacity: 0,
   duration: 0.8,
-  ease: "power2.out",
-});
+  ease: "power3.out",
+})
 
-tl.from(navLinks, {
-  y: 20,
-  opacity: 0,
-  duration: 0.9,
-  ease: "power2.out",
-  stagger: 0.8,
-});
+  .from(
+    navLinks,
+    {
+      y: -15,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: "power3.out",
+    },
+    "-=0.4",
+  )
 
-tl.from(btn, {
-  y: 20,
-  opacity: 0,
-  duration: 1.2,
-  ease: "power2.out",
-});
+  .from(
+    btn,
+    {
+      scale: 0.8,
+      opacity: 0,
+      duration: 0.6,
+      ease: "back.out(1.7)",
+    },
+    "-=0.3",
+  )
 
-tl.from(heroH1, {
-  y: 20,
-  opacity: 0,
-  duration: 1.2,
-  ease: "power2.out",
-});
+  .from(
+    heroH1,
+    {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      ease: "power4.out",
+    },
+    "-=0.2",
+  )
 
-tl.from(".span-webdev", {
-  y: 20,
-  opacity: 0,
-  duration: 1.2,
-  ease: "power2.out",
-});
+  .from(
+    ".span-webdev",
+    {
+      y: 20,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+    },
+    "-=0.6",
+  )
 
-tl.from(chibi, {
-  y: 10,
-   opacity: 0,
-  duration: 1.2,
-  ease: "power2.out",
-});
-
+  .from(
+    chibi,
+    {
+      scale: 0.9,
+      y: 20,
+      opacity: 0,
+      duration: 1,
+      ease: "back.out(1.5)",
+    },
+    "-=0.5",
+  );
 //------------------------------------------------------------
 // 2. Preloader Counter Logic
 //------------------------------------------------------------
@@ -216,8 +241,6 @@ chibi.addEventListener("mouseleave", function () {
 
 //------------------------------------------------------------
 // 8. Subheading Hover Effects
-// This final section controls the subheading hover effects, altering text colors
-// and stroke properties seamlessly across the professional title section.
 //------------------------------------------------------------
 heroH2.addEventListener("mouseenter", function () {
   gsap.to(heroH2, {
@@ -232,3 +255,34 @@ heroH2.addEventListener("mouseleave", function () {
     webkitTextStroke: "0",
   });
 });
+
+marquee.addEventListener("mouseenter", function () {
+  gsap.to(".marquee-track span", {
+    color: "black",
+    webkitTextStroke: "0",
+    duration: 0.5,
+    ease: "back.out(1.7)",
+  });
+});
+marquee.addEventListener("mouseleave", function () {
+  gsap.to(".marquee-track span", {
+    color: "transparent",
+    webkitTextStroke: "2px black",
+    duration: 0.3,
+    ease: "power3.in",
+  });
+});
+
+gsap.to(".left-bg", {
+  scaleX: 1,
+  ease: "none",
+  scrollTrigger: {
+    trigger: ".page-2-title",
+    start: "top top",
+    end: "+=100%",
+    pin: true,
+    scrub: true,
+  },
+});
+
+
