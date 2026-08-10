@@ -388,3 +388,120 @@ a:hover .underline {
   color: white;
   text-transform: uppercase;
 }
+
+.page-3 {
+  height: 100%;
+  width: 100%;
+  background-color: black;
+  padding: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* .header-txt{
+  background-color: antiquewhite;
+} */
+
+.header-txt h1 {
+  font-size: 6rem;
+  color: white;
+  font-family: font2;
+  user-select: none;
+  cursor: pointer;
+  position: relative;   /* ye add karo */
+  display: inline-block; /* padding-bottom sahi se kaam kare isliye */
+  padding-bottom: 9px;
+}
+.devicons {
+  height: 20%;
+  /* background-color: aqua; */
+  display: flex;
+  /* justify-content: center; */
+  gap: 2rem;
+  align-items: center;
+}
+
+.devicons i {
+  font-size: 4rem;
+}
+
+.devicons img{
+  width: 4rem;
+}
+
+.devicon-github-original-wordmark {
+  color: white;
+}
+
+
+.p3-mid-txt{
+  color: white;
+  font-family: font2;
+  margin-top: 1rem;
+  /* background-color: rgb(24, 121, 205); */
+}
+
+.p3-mid-txt h1{
+  font-size: 5rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.skill-box {
+  margin-top: 10px;
+  height: 90%;
+  background: transparent;
+  border: 1px solid #222;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: left;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.skill-box:hover {
+  transform: translateY(-10px);
+  border-color: blue;
+}
+
+.skill-box h3 {
+  color: #fff;
+  font-family: font5;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid blue;
+  padding-bottom: 10px;
+}
+
+.skill-box ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.skill-box ul li {
+  color: #ccc;
+  font-family: font5;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 15px;
+}
+
+.skill-box ul li::before {
+  content: "•";
+  color: blue;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+
+.header-txt h1:hover .underline {
+  transform: scaleX(1);
+}
