@@ -7,8 +7,9 @@ let btn = document.querySelector(".nav-btn");
 let heroH1 = document.querySelector(".hero-h1");
 let chibi = document.querySelector(".chibi-img");
 let heroH2 = document.querySelector(".hero-h2");
-let logoText = document.querySelector(".logo-txt");
+let logoText = document.querySelectorAll(".logo-txt");
 // let spanWeb = document.querySelector(".span-webdev");
+let navLinks = document.querySelector(".links");
 
 //------------------------------------------------------------
 // 1. GSAP Timeline Animation
@@ -18,25 +19,44 @@ let tl = gsap.timeline({ paused: true });
 tl.from(logoText, {
   y: 20,
   opacity: 0,
-  duration: 1.5,
+  duration: 0.8,
+  ease: "power2.out",
+});
+
+tl.from(navLinks, {
+  y: 20,
+  opacity: 0,
+  duration: 0.9,
   ease: "power2.out",
   stagger: 0.8,
+});
+
+tl.from(btn, {
+  y: 20,
+  opacity: 0,
+  duration: 1.2,
+  ease: "power2.out",
 });
 
 tl.from(heroH1, {
   y: 20,
   opacity: 0,
-  duration: 1.5,
+  duration: 1.2,
   ease: "power2.out",
-  stagger: 0.8,
 });
 
 tl.from(".span-webdev", {
   y: 20,
   opacity: 0,
-  duration: 1.5,
+  duration: 1.2,
   ease: "power2.out",
-  stagger: 0.8,
+});
+
+tl.from(chibi, {
+  y: 10,
+   opacity: 0,
+  duration: 1.2,
+  ease: "power2.out",
 });
 
 //------------------------------------------------------------
