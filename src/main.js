@@ -1,0 +1,214 @@
+import "./style.css";
+import { gsap } from "gsap";
+
+let cursor = document.querySelector(".cursor");
+let nav = document.querySelector(".nav");
+let btn = document.querySelector(".nav-btn");
+let heroH1 = document.querySelector(".hero-h1");
+let chibi = document.querySelector(".chibi-img");
+let heroH2 = document.querySelector(".hero-h2");
+let logoText = document.querySelector(".logo-txt");
+// let spanWeb = document.querySelector(".span-webdev");
+
+//------------------------------------------------------------
+// 1. GSAP Timeline Animation
+//------------------------------------------------------------
+let tl = gsap.timeline({ paused: true });
+
+tl.from(logoText, {
+  y: 20,
+  opacity: 0,
+  duration: 1.5,
+  ease: "power2.out",
+  stagger: 0.8,
+});
+
+tl.from(heroH1, {
+  y: 20,
+  opacity: 0,
+  duration: 1.5,
+  ease: "power2.out",
+  stagger: 0.8,
+});
+
+tl.from(".span-webdev", {
+  y: 20,
+  opacity: 0,
+  duration: 1.5,
+  ease: "power2.out",
+  stagger: 0.8,
+});
+
+//------------------------------------------------------------
+// 2. Preloader Counter Logic
+//------------------------------------------------------------
+function startLoader() {
+  let counterElement = document.querySelector(".counter");
+  let currentValue = 0;
+
+  function updateCounter() {
+    if (currentValue === 100) {
+      gsap.to(counterElement, {
+        opacity: 0,
+        duration: 0.3,
+        onComplete: function () {
+          counterElement.style.display = "none";
+        },
+      });
+
+      gsap.to(".bar", {
+        height: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "power4.inOut",
+        onComplete: function () {
+          document.querySelector(".overlay").style.display = "none";
+        },
+      });
+
+      gsap.to(".page-1", {
+        opacity: 1,
+        duration: 0.5,
+        delay: 0.4,
+        onComplete: function () {
+          tl.play();
+        },
+      });
+
+      return;
+    }
+
+    currentValue += Math.floor(Math.random() * 10) + 1;
+
+    if (currentValue > 100) {
+      currentValue = 100;
+    }
+
+    counterElement.textContent = currentValue + "%";
+
+    let delay = Math.floor(Math.random() * 200) + 50;
+    setTimeout(updateCounter, delay);
+  }
+
+  updateCounter();
+}
+
+startLoader();
+
+//------------------------------------------------------------
+// 3. Custom Cursor Follower
+//------------------------------------------------------------
+document.addEventListener("mousemove", function (e) {
+  gsap.to(cursor, {
+    x: e.x,
+    y: e.y,
+    duration: 0.5,
+    ease: "power3.out",
+  });
+});
+
+//------------------------------------------------------------
+// 4. Navigation Hover Effects
+//------------------------------------------------------------
+nav.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    backgroundColor: "blue",
+    duration: 0.3,
+  });
+});
+
+nav.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    backgroundColor: "white",
+  });
+});
+
+//------------------------------------------------------------
+// 5. Button Interactive Animation
+//------------------------------------------------------------
+btn.addEventListener("mouseenter", function () {
+  gsap.to(btn, {
+    scale: 1.09,
+    duration: 0.4,
+    ease: "back.out(2)",
+    backgroundColor: "blue",
+    color: "white",
+  });
+});
+
+btn.addEventListener("mouseleave", function () {
+  gsap.to(btn, {
+    scale: 1,
+    duration: 0.3,
+    ease: "power3.in",
+    backgroundColor: "white",
+    color: "black",
+  });
+});
+
+//------------------------------------------------------------
+// 6. Hero Heading Hover Effects
+//------------------------------------------------------------
+heroH1.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    backgroundColor: "blue",
+  });
+  gsap.to(heroH1, {
+    color: "white",
+    webkitTextStroke: "0",
+  });
+});
+
+heroH1.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    backgroundColor: "white",
+  });
+  gsap.to(heroH1, {
+    color: "transparent",
+    webkitTextStroke: "2px white",
+  });
+});
+
+//------------------------------------------------------------
+// 7. Chibi Image Animation
+//------------------------------------------------------------
+chibi.addEventListener("mouseenter", function () {
+  gsap.to(chibi, {
+    scale: 1.08,
+    duration: 0.4,
+    ease: "back.out(1.7)",
+  });
+});
+
+chibi.addEventListener("mouseleave", function () {
+  gsap.to(chibi, {
+    scale: 1,
+    duration: 0.3,
+    ease: "power2.out",
+  });
+});
+
+//------------------------------------------------------------
+// 8. Subheading Hover Effects
+// This final section controls the subheading hover effects, altering text colors
+// and stroke properties seamlessly across the professional title section.
+//------------------------------------------------------------
+heroH2.addEventListener("mouseenter", function () {
+  gsap.to(heroH2, {
+    color: "transparent",
+    webkitTextStroke: "1px blueviolet",
+  });
+});
+
+heroH2.addEventListener("mouseleave", function () {
+  gsap.to(heroH2, {
+    color: "blueviolet",
+    webkitTextStroke: "0",
+  });
+});
