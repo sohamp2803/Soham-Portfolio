@@ -16,6 +16,15 @@ let navLinks = document.querySelector(".links");
 
 let marquee = document.querySelector(".marquee-section");
 
+window.addEventListener("beforeunload", function () {
+  window.scrollTo(0, 0);
+});
+
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+window.scrollTo(0, 0);
+
 //------------------------------------------------------------
 // 1. GSAP Timeline Animation
 //------------------------------------------------------------
@@ -275,7 +284,6 @@ marquee.addEventListener("mouseleave", function () {
 
 gsap.to(".left-bg", {
   scaleX: 1,
-  ease: "none",
   scrollTrigger: {
     trigger: ".page-2-title",
     start: "top top",
@@ -284,5 +292,3 @@ gsap.to(".left-bg", {
     scrub: true,
   },
 });
-
-
