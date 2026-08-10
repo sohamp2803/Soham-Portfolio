@@ -282,6 +282,10 @@ marquee.addEventListener("mouseleave", function () {
   });
 });
 
+//------------------------------------------------------------
+// 9. About Me Section
+//------------------------------------------------------------
+
 gsap.to(".left-bg", {
   scaleX: 1,
   scrollTrigger: {
@@ -289,6 +293,45 @@ gsap.to(".left-bg", {
     start: "top top",
     end: "+=100%",
     pin: true,
+    scrub: true,
+  },
+});
+
+let page2Timeline = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".page-2",
+    start: "top 60%",
+    end: "bottom 80%",
+    scrub: 2,
+  },
+});
+
+page2Timeline
+  .from(".img-page2", {
+    scale: 1.15,
+    opacity: 0,
+  })
+  .from(
+    ".text-content p",
+    {
+      y: 40,
+      opacity: 0,
+      stagger: 0.3,
+    },
+    "-=0.5",
+  );
+
+gsap.from("#style-upper-about", {
+  y: 30,
+  opacity: 0,
+  filter: "blur(12px)",
+  scale: 0.95,
+  duration: 1.5,
+  ease: "power4.out",
+  scrollTrigger: {
+    trigger: ".p2-upper-txt",
+    start: "top 85%",
+    toggleActions: "play none none reverse",
     scrub: true,
   },
 });
