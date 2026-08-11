@@ -302,7 +302,7 @@ a:hover .underline {
 .page-2-title {
   height: 100vh;
   width: 100%;
-  background-color: wheat;
+  background: linear-gradient(45deg, #FFF2F2, #A9B5DF, #7886C7, #2D336B);
   display: flex;
   align-items: center;
   justify-content: center;

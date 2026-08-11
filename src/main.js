@@ -167,7 +167,8 @@ document.addEventListener("mousemove", function (e) {
 nav.addEventListener("mouseenter", function () {
   gsap.to(cursor, {
     scale: 2,
-    backgroundColor: "blue",
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
     duration: 0.3,
   });
 });
@@ -176,7 +177,7 @@ nav.addEventListener("mouseleave", function () {
   gsap.to(cursor, {
     scale: 1,
     duration: 0.3,
-    backgroundColor: "white",
+    background: "white",
   });
 });
 
@@ -209,7 +210,8 @@ btn.addEventListener("mouseleave", function () {
 heroH1.addEventListener("mouseenter", function () {
   gsap.to(cursor, {
     scale: 2,
-    backgroundColor: "blue",
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
   });
   gsap.to(heroH1, {
     color: "white",
@@ -221,7 +223,7 @@ heroH1.addEventListener("mouseleave", function () {
   gsap.to(cursor, {
     scale: 1,
     duration: 0.3,
-    backgroundColor: "white",
+    background: "white",
   });
   gsap.to(heroH1, {
     color: "transparent",
@@ -286,6 +288,9 @@ marquee.addEventListener("mouseleave", function () {
 // 9. About Me Section
 //------------------------------------------------------------
 
+let p2Title = document.querySelector(".page-2-title");
+let p2Img = document.querySelector(".img-page2 img");
+
 gsap.to(".left-bg", {
   scaleX: 1,
   scrollTrigger: {
@@ -336,9 +341,49 @@ gsap.from("#style-upper-about", {
   },
 });
 
+p2Img.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+    duration: 0.3,
+  });
+});
+
+p2Img.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    background: "white",
+  });
+});
+
+p2Title.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+    duration: 0.3,
+  });
+});
+
+p2Title.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    background: "white",
+  });
+});
+
 //------------------------------------------------------------
 // 10. Skills & Tech Stack Section Animation
 //------------------------------------------------------------
+
+let p3Title = document.querySelector(".page-3-title");
+let p3Header = document.querySelector(".header-txt h1");
+let devIconsDiv = document.querySelector(".devicons");
+let p3Mid = document.querySelector(".p3-mid-txt h1");
+let skillBox = document.querySelector(".skills-grid");
 
 let page3TlTitle = gsap.timeline({
   scrollTrigger: {
@@ -412,6 +457,91 @@ page3Tl
     },
     "-=0.4",
   );
+
+p3Title.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+    duration: 0.3,
+  });
+});
+
+p3Title.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    background: "white",
+  });
+});
+
+p3Header.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+    duration: 0.3,
+  });
+});
+
+p3Header.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    background: "white",
+  });
+});
+
+devIconsDiv.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+    duration: 0.3,
+  });
+});
+
+devIconsDiv.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    background: "white",
+  });
+});
+
+p3Mid.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+    duration: 0.3,
+  });
+});
+
+p3Mid.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    background: "white",
+  });
+});
+
+skillBox.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+    duration: 0.3,
+  });
+});
+
+skillBox.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    background: "white",
+  });
+});
 
 //------------------------------------------------------------
 // 11. Menu-Box Animation (Mobile Menu)
