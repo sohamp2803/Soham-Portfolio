@@ -336,8 +336,11 @@ gsap.from("#style-upper-about", {
   },
 });
 
+//------------------------------------------------------------
+// 10. Skills & Tech Stack Section Animation
+//------------------------------------------------------------
 
-let page3Tl = gsap.timeline({
+let page3TlTitle = gsap.timeline({
   scrollTrigger: {
     trigger: ".page-3-title",
     start: "top top",
@@ -347,7 +350,7 @@ let page3Tl = gsap.timeline({
   },
 });
 
-page3Tl
+page3TlTitle
   .to(".right-bg", {
     scaleX: 1,
     ease: "none",
@@ -359,4 +362,53 @@ page3Tl
       ease: "none",
     },
     0,
+  );
+
+let page3Tl = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".page-3",
+    start: "top 75%",
+    end: "bottom 20%",
+    toggleActions: "play none none reverse",
+  },
+});
+
+page3Tl
+  .from(".header-txt h1", {
+    y: 50,
+    opacity: 0,
+    duration: 1.2,
+    ease: "power2.inOut",
+  })
+  .from(
+    ".devicons i, .devicons img",
+    {
+      y: 30,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.1,
+      ease: "power2.out",
+    },
+    "-=1.0",
+  )
+  .from(
+    ".p3-mid-txt h1",
+    {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+    },
+    "-=0.3",
+  )
+  .from(
+    ".skill-box",
+    {
+      y: 60,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.2,
+      ease: "power3.out",
+    },
+    "-=0.4",
   );

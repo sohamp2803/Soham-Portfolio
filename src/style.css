@@ -273,7 +273,6 @@ a:hover .underline {
   z-index: 1;
 }
 
-/* Duplication hatakar single kardi gayi hai */
 .right-bg {
   position: absolute;
   top: 0;
@@ -393,15 +392,11 @@ a:hover .underline {
   height: 100%;
   width: 100%;
   background-color: black;
-  padding: 6rem;
+  padding: 4rem 6rem;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  justify-content: space-between;
 }
-
-/* .header-txt{
-  background-color: antiquewhite;
-} */
 
 .header-txt h1 {
   font-size: 6rem;
@@ -409,41 +404,59 @@ a:hover .underline {
   font-family: font2;
   user-select: none;
   cursor: pointer;
-  position: relative;   /* ye add karo */
-  display: inline-block; /* padding-bottom sahi se kaam kare isliye */
+  position: relative;
+  display: inline-block;
   padding-bottom: 9px;
 }
+
 .devicons {
   height: 20%;
-  /* background-color: aqua; */
   display: flex;
-  /* justify-content: center; */
   gap: 2rem;
   align-items: center;
+  margin: 10px 0;
+}
+
+.icon-wrapper {
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-wrapper:hover {
+  transform: translateY(-8px) scale(1.05);
 }
 
 .devicons i {
   font-size: 4rem;
 }
 
-.devicons img{
+.devicons img {
   width: 4rem;
+  height: 4rem;
+  object-fit: contain;
 }
 
 .devicon-github-original-wordmark {
   color: white;
 }
 
-
-.p3-mid-txt{
+.p3-mid-txt {
+  display: flex;
+  align-items: center;
   color: white;
   font-family: font2;
-  margin-top: 1rem;
-  /* background-color: rgb(24, 121, 205); */
+  margin-top: 15px;
+  margin-bottom: -5px;
+  user-select: none;
+  cursor: pointer;
 }
 
-.p3-mid-txt h1{
+.p3-mid-txt h1 {
   font-size: 5rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 9px;
 }
 
 .skills-grid {
@@ -453,16 +466,13 @@ a:hover .underline {
 }
 
 .skill-box {
-  margin-top: 10px;
   height: 90%;
   background: transparent;
   border: 1px solid #222;
   border-radius: 20px;
   padding: 30px;
   text-align: left;
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .skill-box:hover {
@@ -501,7 +511,7 @@ a:hover .underline {
   font-weight: bold;
 }
 
-
-.header-txt h1:hover .underline {
+.header-txt h1:hover .underline,
+.p3-mid-txt h1:hover .underline {
   transform: scaleX(1);
 }
