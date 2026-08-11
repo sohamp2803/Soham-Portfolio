@@ -596,7 +596,7 @@ a:hover .underline {
   letter-spacing: 5px;
 }
 
-/* Page 4 and Stacking Project Cards (Bade aur Cool) */
+/* Page 4 and Stacking Project Cards */
 .page-4 {
   width: 100%;
   height: auto;
@@ -627,13 +627,19 @@ a:hover .underline {
   width: 100%;
   max-width: 1300px;
   border-radius: 35px;
-  background: linear-gradient(135deg, #151515 0%, #1a1a1a 100%);
+  background: linear-gradient(
+    135deg,
+    #321e48 0%,
+    #43637e 33%,
+    #65dcd5 66%,
+    #d9fff4 100%
+  );
   display: flex;
   align-items: center;
   justify-content: space-around;
   position: sticky;
   top: 120px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 0 50px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(10px);
@@ -641,23 +647,8 @@ a:hover .underline {
   will-change: transform, opacity;
 }
 
-.pro-1-img {
-  width: 550px;
-  height: 420px;
-  flex-shrink: 0;
-}
-
-.pro-1-img img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
-  margin: 0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
 .pro-1-content {
-  color: white;
+  color: #0a192f;
   font-family: font3;
   max-width: 550px;
   display: flex;
@@ -668,15 +659,16 @@ a:hover .underline {
 }
 
 .project-title-box {
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(10, 25, 47, 0.3);
   padding: 6px 20px;
   font-family: font2;
-  color: #3b82f6;
+  color: #0a192f;
   font-size: 2rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.25);
   border-radius: 6px;
+  font-weight: 700;
 }
 
 .project-desc {
@@ -685,7 +677,8 @@ a:hover .underline {
   font-family: font5;
   font-size: 1.1rem;
   line-height: 1.5;
-  color: #ccc;
+  color: #0a192f;
+  font-weight: 500;
 }
 
 .project-buttons {
@@ -709,8 +702,8 @@ a:hover .underline {
 }
 
 .btn-live {
-  background-color: #3b82f6;
-  color: white;
+  background-color: #0a192f;
+  color: #65dcd5;
   font-weight: 600;
   transition:
     transform 0.3s ease,
@@ -719,15 +712,16 @@ a:hover .underline {
 }
 
 .btn-live:hover {
-  background-color: #2563eb;
+  background-color: #172a45;
   transform: translateY(-4px);
-  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 6px 15px rgba(10, 25, 47, 0.4);
 }
 
 .btn-repo {
-  background-color: transparent;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #0a192f;
+  border: 1px solid rgba(10, 25, 47, 0.4);
+  font-weight: 600;
   transition:
     transform 0.3s ease,
     background-color 0.3s ease,
@@ -735,9 +729,24 @@ a:hover .underline {
 }
 
 .btn-repo:hover {
-  border-color: white;
-  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #0a192f;
+  background-color: rgba(255, 255, 255, 0.5);
   transform: translateY(-4px);
+}
+
+.pro-1-img {
+  width: 550px;
+  height: 420px;
+  flex-shrink: 0;
+}
+
+.pro-1-img img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  margin: 0;
+  border: 1px solid rgba(10, 25, 47, 0.2);
 }
 
 .project-tech-icons {
@@ -749,6 +758,7 @@ a:hover .underline {
 
 .project-tech-icons i {
   font-size: 2rem;
+  color: #0a192f;
 }
 
 .project-tech-icons img {
