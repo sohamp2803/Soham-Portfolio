@@ -11,7 +11,6 @@ let heroH1 = document.querySelector(".hero-h1");
 let chibi = document.querySelector(".chibi-img");
 let heroH2 = document.querySelector(".hero-h2");
 let logoText = document.querySelectorAll(".logo-txt");
-// let spanWeb = document.querySelector(".span-webdev");
 let navLinks = document.querySelector(".links");
 
 let marquee = document.querySelector(".marquee-section");
@@ -93,6 +92,7 @@ tl.from(logoText, {
     },
     "-=0.5",
   );
+
 //------------------------------------------------------------
 // 2. Preloader Counter Logic
 //------------------------------------------------------------
@@ -287,7 +287,6 @@ marquee.addEventListener("mouseleave", function () {
 //------------------------------------------------------------
 // 9. About Me Section
 //------------------------------------------------------------
-
 let p2Title = document.querySelector(".page-2-title");
 let p2Img = document.querySelector(".img-page2 img");
 
@@ -378,7 +377,6 @@ p2Title.addEventListener("mouseleave", function () {
 //------------------------------------------------------------
 // 10. Skills & Tech Stack Section Animation
 //------------------------------------------------------------
-
 let p3Title = document.querySelector(".page-3-title");
 let p3Header = document.querySelector(".header-txt h1");
 let devIconsDiv = document.querySelector(".devicons");
@@ -586,4 +584,120 @@ menu.addEventListener("click", function () {
 
 closeBtn.addEventListener("click", function () {
   menuTl.reverse();
+});
+
+let page4TlTitle = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".page-4-title",
+    start: "top top",
+    end: "+=100%",
+    pin: true,
+    scrub: true,
+  },
+});
+
+page4TlTitle
+  .to(".right-bg-p4", {
+    scaleX: 1,
+    ease: "none",
+  })
+  .to(
+    ".projectDiv h1",
+    {
+      color: "#0A192F",
+      ease: "none",
+    },
+    0,
+  );
+
+let p4Title = document.querySelector(".page-4-title");
+
+p4Title.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+    duration: 0.3,
+  });
+});
+
+p4Title.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    background: "white",
+  });
+});
+
+//------------------------------------------------------------
+// 12. Page 4 Projects Stacking & Scrubbing Animation
+//------------------------------------------------------------
+let projectCards = document.querySelectorAll(".pro-1");
+
+projectCards.forEach((card) => {
+  let cardImg = card.querySelector(".pro-1-img img");
+
+  // Sequential Stacking & Scrubbing Animation
+  gsap.from(card, {
+    scrollTrigger: {
+      trigger: card,
+      start: "top 85%",
+      end: "top 30%",
+      scrub: 1,
+      toggleActions: "play none none reverse",
+    },
+    y: 150,
+    opacity: 0,
+    scale: 0.9,
+    ease: "power2.out",
+  });
+
+  // Card Hover Effect
+  card.addEventListener("mouseenter", function () {
+    gsap.to(cursor, {
+      scale: 2.5,
+      background:
+        "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+      duration: 0.3,
+    });
+
+    gsap.to(card, {
+      y: -10,
+      boxShadow: "0 25px 50px rgba(0, 0, 0, 0.8)",
+      duration: 0.3,
+      ease: "power2.out",
+    });
+  });
+
+  card.addEventListener("mouseleave", function () {
+    gsap.to(cursor, {
+      scale: 1,
+      duration: 0.3,
+      background: "white",
+    });
+
+    gsap.to(card, {
+      y: 0,
+      boxShadow: "0 20px 40px rgba(0, 0, 0, 0.6)",
+      duration: 0.3,
+      ease: "power2.out",
+    });
+  });
+
+  // Dedicated Image Hover Effect (Bada aur Chota hone ke liye)
+  cardImg.addEventListener("mouseenter", function () {
+    gsap.to(cardImg, {
+      scale: 1.08,
+      duration: 0.4,
+      ease: "power2.out",
+    });
+  });
+
+  cardImg.addEventListener("mouseleave", function () {
+    gsap.to(cardImg, {
+      scale: 1,
+      duration: 0.4,
+      ease: "power2.out",
+    });
+  });
 });

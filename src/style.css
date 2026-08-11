@@ -302,7 +302,7 @@ a:hover .underline {
 .page-2-title {
   height: 100vh;
   width: 100%;
-  background: linear-gradient(45deg, #FFF2F2, #A9B5DF, #7886C7, #2D336B);
+  background: linear-gradient(45deg, #fff2f2, #a9b5df, #7886c7, #2d336b);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -343,7 +343,7 @@ a:hover .underline {
   font-size: 15rem;
   font-family: font3;
   letter-spacing: 3px;
-  color: black;
+  color: #0a192f;
 }
 
 .page-2 {
@@ -567,50 +567,211 @@ a:hover .underline {
   transform: scaleX(1);
 }
 
-/* ==========================================
-   RESPONSIVE MEDIA QUERIES
-   ========================================== */
-
-/* For Tablets & Medium Screens (1024px and below) */
-@media (max-width: 1024px) {
-  .hero-h1 {
-    font-size: 12rem;
-    letter-spacing: 10px;
-  }
-
-  .hero-h2 {
-    font-size: 3.5rem;
-    left: 60%;
-    top: 75%;
-  }
-
-  .chibi-img img {
-    width: 22rem;
-  }
-
-  .aboutDiv h1,
-  .skillDiv h1 {
-    font-size: 10rem;
-  }
-
-  .page-3 {
-    padding: 3rem;
-  }
-
-  .header-txt h1 {
-    font-size: 4.5rem;
-  }
-
-  .p3-mid-txt h1 {
-    font-size: 3.5rem;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.page-4-title {
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    #321e48 0%,
+    #43637e 33%,
+    #65dcd5 66%,
+    #d9fff4 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a192f;
+  overflow: hidden;
+  position: relative;
 }
 
-/* For Mobile Devices & Tablets (768px and below) */
+.projectDiv {
+  position: relative;
+  z-index: 2;
+}
+
+.projectDiv h1 {
+  font-size: 15rem;
+  font-family: font3;
+  letter-spacing: 5px;
+}
+
+/* Page 4 and Stacking Project Cards (Bade aur Cool) */
+.page-4 {
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  background-color: #0b0b0b;
+  padding: 100px 50px 150px 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+  position: relative;
+}
+
+.right-bg-p4 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  transform-origin: right;
+  transform: scaleX(0);
+  z-index: 1;
+}
+
+.pro-1 {
+  height: 560px;
+  width: 100%;
+  max-width: 1300px;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #151515 0%, #1a1a1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  position: sticky;
+  top: 120px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 50px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+.pro-1-img {
+  width: 550px;
+  height: 420px;
+  flex-shrink: 0;
+}
+
+.pro-1-img img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pro-1-content {
+  color: white;
+  font-family: font3;
+  max-width: 550px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  user-select: none;
+}
+
+.project-title-box {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 20px;
+  font-family: font2;
+  color: #3b82f6;
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+}
+
+.project-desc {
+  margin: 0;
+  text-align: left;
+  font-family: font5;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+.project-buttons {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  max-width: 300px;
+  margin-top: 5px;
+}
+
+.btn-live,
+.btn-repo {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  font-family: font2;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-live {
+  background-color: #3b82f6;
+  color: white;
+  font-weight: 600;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-live:hover {
+  background-color: #2563eb;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+}
+
+.btn-repo {
+  background-color: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.btn-repo:hover {
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+}
+
+.project-tech-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 5px;
+}
+
+.project-tech-icons i {
+  font-size: 2rem;
+}
+
+.project-tech-icons img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+#p4-headertxt {
+  color: white;
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  transform: translateX(-50%);
+  font-family: font8;
+  font-size: 3rem;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE FIXES
+   ========================================== */
+
 @media (max-width: 768px) {
   .nav {
     flex-direction: column;
@@ -620,16 +781,11 @@ a:hover .underline {
   }
 
   .logo-txt {
-    font-size: 3rem;
+    font-size: 2.2rem;
   }
 
   .links {
-    gap: 1rem;
     display: none;
-  }
-
-  .links a {
-    font-size: 1.1rem;
   }
 
   .nav-btn {
@@ -640,61 +796,62 @@ a:hover .underline {
     display: flex;
     width: 100%;
     justify-content: flex-end;
+    padding-right: 1rem;
   }
 
   .hero-h1 {
-    font-size: 8rem;
+    font-size: 5.5rem;
     letter-spacing: 5px;
-    margin-bottom: 20px;
-  }
-
-  .hero-h1 span {
-    font-size: 100px;
   }
 
   .hero-h2 {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     position: absolute;
-    top: 80%;
+    top: 78%;
     left: 50%;
+    transform: translateX(-50%);
     justify-content: center;
   }
 
   .chibi-img {
-    top: 60%;
+    top: 55%;
   }
 
   .chibi-img img {
-    width: 16rem;
-  }
-
-  .marquee-track span {
-    font-size: 4rem;
+    width: 14rem;
   }
 
   .aboutDiv h1,
-  .skillDiv h1 {
-    font-size: 6rem;
+  .skillDiv h1,
+  .projectDiv h1 {
+    font-size: 4.5rem;
     text-align: center;
     padding: 0 1rem;
+    letter-spacing: 2px;
   }
 
-  .page-2 {
+  .page-2,
+  .page-4 {
     height: auto;
     padding: 3rem 20px;
+    gap: 40px;
   }
 
-  .page-2 main {
+  .page-2 main,
+  .pro-1 {
     flex-direction: column;
     height: auto;
     padding: 30px 20px;
-    gap: 30px;
+    gap: 25px;
+    position: relative;
+    top: 0;
   }
 
-  .img-page2 {
+  .img-page2,
+  .pro-1-img {
     width: 100%;
-    max-width: 320px;
-    height: 400px;
+    max-width: 280px;
+    height: 250px;
   }
 
   .p2-upper-txt {
@@ -708,32 +865,56 @@ a:hover .underline {
     font-size: 2.2rem;
   }
 
-  .text-content p {
+  .text-content p,
+  .project-desc {
     font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .pro-1-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .project-buttons {
+    max-width: 100%;
+  }
+
+  .project-tech-icons {
+    justify-content: center;
+  }
+
+  #p4-headertxt {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2.2rem;
   }
 
   .page-3 {
     height: auto;
+    min-height: 100vh;
     padding: 2rem 1.5rem;
   }
 
   .header-txt h1 {
-    font-size: 3rem;
+    font-size: 2.5rem;
   }
 
   .devicons {
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 1.2rem;
   }
 
   .p3-mid-txt h1 {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
   }
 
   .skills-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+    margin-bottom: 2rem;
   }
 
   .skill-box {
@@ -743,39 +924,44 @@ a:hover .underline {
 
 @media (max-width: 480px) {
   .hero-h1 {
-    font-size: 4.5rem;
+    font-size: 4rem;
     letter-spacing: 2px;
   }
 
   .chibi-img img {
-    width: 12rem;
+    width: 11rem;
   }
 
   .aboutDiv h1,
-  .skillDiv h1 {
-    font-size: 4rem;
+  .skillDiv h1,
+  .projectDiv h1 {
+    font-size: 3.2rem;
   }
 
   .header-txt h1 {
-    font-size: 2.2rem;
+    font-size: 2rem;
   }
 
   .p3-mid-txt h1 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
   }
 
   .devicons i {
-    font-size: 3rem;
+    font-size: 2.8rem;
   }
 
   .devicons img {
-    width: 3rem;
-    height: 3rem;
+    width: 2.8rem;
+    height: 2.8rem;
   }
 
   .counter {
     font-size: 8rem;
     bottom: 20px;
     right: 20px;
+  }
+
+  .pro-1-img {
+    height: 200px;
   }
 }
