@@ -412,3 +412,48 @@ page3Tl
     },
     "-=0.4",
   );
+
+//------------------------------------------------------------
+// 11. Menu-Box Animation (Mobile Menu)
+//------------------------------------------------------------
+let menuBox = document.querySelector(".menu-box");
+let closeBtn = document.querySelector(".close-btn");
+let menu = document.querySelector(".menu");
+
+let menuTl = gsap.timeline({ paused: true });
+
+menuTl
+  .to(menuBox, {
+    right: 0,
+    duration: 0.6,
+    ease: "power3.out",
+  })
+  .from(
+    ".menu-box h3",
+    {
+      x: 100,
+      opacity: 0,
+      stagger: 0.15,
+      duration: 0.4,
+      ease: "power3.out",
+    },
+    "-=0.2",
+  )
+  .from(
+    closeBtn,
+    {
+      opacity: 0,
+      scale: 0.5,
+      duration: 0.3,
+      ease: "back.out(1.7)",
+    },
+    "-=0.2",
+  );
+
+menu.addEventListener("click", function () {
+  menuTl.play();
+});
+
+closeBtn.addEventListener("click", function () {
+  menuTl.reverse();
+});
