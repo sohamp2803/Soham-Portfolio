@@ -628,31 +628,31 @@ p4Title.addEventListener("mouseleave", function () {
     background: "white",
   });
 });
-
 //------------------------------------------------------------
-// 12. Page 4 Projects Stacking & Scrubbing Animation
+// 12. Page 4 Projects Stacking & Scrubbing Animation (Smooth Fix)
 //------------------------------------------------------------
 let projectCards = document.querySelectorAll(".pro-1");
 
-projectCards.forEach((card) => {
+projectCards.forEach((card, index) => {
   let cardImg = card.querySelector(".pro-1-img img");
 
-  // Sequential Stacking & Scrubbing Animation
+  // Smooth Stacking & Scrubbing Animation without lag
   gsap.from(card, {
     scrollTrigger: {
       trigger: card,
       start: "top 85%",
       end: "top 30%",
-      scrub: 1,
+      scrub: 0.5, // Thoda kam value rakhne se response bilkul instant aur smooth hota hai
+      anticipatePin: 1,
       toggleActions: "play none none reverse",
     },
-    y: 150,
+    y: 100,
     opacity: 0,
-    scale: 0.9,
+    scale: 0.95,
     ease: "power2.out",
   });
 
-  // Card Hover Effect
+  // Interactive hover effects
   card.addEventListener("mouseenter", function () {
     gsap.to(cursor, {
       scale: 2.5,
@@ -680,11 +680,11 @@ projectCards.forEach((card) => {
       y: 0,
       boxShadow: "0 20px 40px rgba(0, 0, 0, 0.6)",
       duration: 0.3,
-      ease: "power2.out",
+      ease: "power2.in",
     });
   });
 
-  // Dedicated Image Hover Effect (Bada aur Chota hone ke liye)
+  // Dedicated Image Hover Effect
   cardImg.addEventListener("mouseenter", function () {
     gsap.to(cardImg, {
       scale: 1.08,

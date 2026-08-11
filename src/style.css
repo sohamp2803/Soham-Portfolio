@@ -638,6 +638,7 @@ a:hover .underline {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(10px);
   z-index: 10;
+  will-change: transform, opacity;
 }
 
 .pro-1-img {
