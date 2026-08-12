@@ -654,21 +654,21 @@ p4Title.addEventListener("mouseleave", function () {
     background: "white",
   });
 });
+
 //------------------------------------------------------------
-// 12. Page 4 Projects Stacking & Scrubbing Animation (Smooth Fix)
+// 12. Page 4 Projects Stacking & Scrubbing Animation
 //------------------------------------------------------------
 let projectCards = document.querySelectorAll(".pro-1");
 
 projectCards.forEach((card, index) => {
   let cardImg = card.querySelector(".pro-1-img img");
 
-  // Smooth Stacking & Scrubbing Animation without lag
   gsap.from(card, {
     scrollTrigger: {
       trigger: card,
       start: "top 85%",
       end: "top 30%",
-      scrub: 0.5, // Thoda kam value rakhne se response bilkul instant aur smooth hota hai
+      scrub: 0.5,
       anticipatePin: 1,
       toggleActions: "play none none reverse",
     },
@@ -678,7 +678,6 @@ projectCards.forEach((card, index) => {
     ease: "power2.out",
   });
 
-  // Interactive hover effects
   card.addEventListener("mouseenter", function () {
     gsap.to(cursor, {
       scale: 2.5,
@@ -710,7 +709,6 @@ projectCards.forEach((card, index) => {
     });
   });
 
-  // Dedicated Image Hover Effect
   cardImg.addEventListener("mouseenter", function () {
     gsap.to(cardImg, {
       scale: 1.08,
@@ -727,3 +725,52 @@ projectCards.forEach((card, index) => {
     });
   });
 });
+
+//------------------------------------------------------------
+// Page 5 Title Left-to-Right Animation & Pinning
+//------------------------------------------------------------
+let page5TlTitle = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".page-5-title",
+    start: "top top",
+    end: "+=100%",
+    pin: true,
+    scrub: true,
+  },
+});
+
+page5TlTitle
+  .to(".right-bg-p5", {
+    scaleX: 1,
+    ease: "none",
+  })
+  .to(
+    ".socialDiv h1",
+    {
+      color: "#0A192F",
+      ease: "none",
+    },
+    0,
+  );
+
+let p5Title = document.querySelector(".page-5-title");
+
+p5Title.addEventListener("mouseenter", function () {
+  gsap.to(cursor, {
+    scale: 2,
+    background:
+      "linear-gradient(135deg, #FAFAFA 0%, #C7EEFF 33%, #0077C0 66%, #1D242B 100%)",
+    duration: 0.3,
+  });
+});
+
+p5Title.addEventListener("mouseleave", function () {
+  gsap.to(cursor, {
+    scale: 1,
+    duration: 0.3,
+    background: "white",
+  });
+});
+
+let page5Tl = gsap.timeline();
+

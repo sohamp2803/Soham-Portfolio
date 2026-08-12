@@ -651,7 +651,7 @@ a:hover .underline {
   width: 100%;
   height: 100%;
   background: white;
-  transform-origin: right;
+  transform-origin: left;
   transform: scaleX(0);
   z-index: 1;
 }
@@ -789,6 +789,262 @@ a:hover .underline {
   z-index: 10;
 }
 
+.page-5-title {
+  height: 100vh;
+  width: 100%;
+  background-color: #9ad872;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a192f;
+  overflow: hidden;
+  position: relative;
+}
+
+.right-bg-p5 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 1;
+}
+
+.socialDiv {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.socialDiv h1 {
+  font-size: 15rem;
+  font-family: font3;
+  letter-spacing: 5px;
+}
+
+.page-5 {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  background-color: #0b0b0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 80px;
+  overflow: hidden;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 1300px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contact-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.contact-main-heading {
+  font-family: font3;
+  font-size: 6rem;
+  color: white;
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.3s ease;
+}
+
+.contact-item:hover {
+  opacity: 0.7;
+}
+
+.arrow-icon {
+  color: white;
+  font-size: 1.5rem;
+  margin-top: 4px;
+  pointer-events: none;
+}
+
+.contact-text h3 {
+  font-family: font2;
+  font-size: 1.1rem;
+  color: #888;
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+
+.contact-text p {
+  font-family: font5;
+  font-size: 1.25rem;
+  color: white;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.contact-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.work-together-txt {
+  font-family: font3;
+  font-size: 10rem;
+  color: white;
+  line-height: 1.1;
+  letter-spacing: 2px;
+  text-align: left;
+}
+
+.social-icons-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.social-icon-box {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-icon-box i,
+.social-icon-box span {
+  font-size: 1.3rem;
+  color: white;
+}
+
+.social-icon-box:hover {
+  background: white;
+  color: black;
+  border-color: white;
+  transform: translateY(-4px);
+}
+
+.social-icon-box:hover i,
+.social-icon-box:hover span {
+  color: black;
+}
+
+.resume-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.resume-btn {
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-family: font2;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid white;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.resume-btn:hover {
+  background: white;
+  color: black;
+}
+
+.sparkle {
+  position: absolute;
+  color: #9ad872;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 8px #9ad872);
+  will-change: transform;
+}
+
+.sparkle.s1 {
+  top: 15%;
+  left: 60%;
+  font-size: 2rem;
+  animation: pulse 3s infinite ease-in-out alternate;
+}
+
+.sparkle.s2 {
+  top: 75%;
+  left: 55%;
+  font-size: 1.8rem;
+  animation: pulse 2.2s infinite ease-in-out alternate;
+}
+
+.sparkle.s3 {
+  top: 20%;
+  left: 88%;
+  font-size: 2.2rem;
+  opacity: 0.6;
+  animation: rotatePulse 5s infinite linear;
+}
+
+.sparkle.s4 {
+  top: 85%;
+  left: 82%;
+  font-size: 1.6rem;
+  animation: pulse 1.8s infinite ease-in-out alternate;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes rotatePulse {
+  0% {
+    opacity: 0.3;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.4) rotate(180deg);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+.footer {
+  height: 100vh;
+  width: 100%;
+  background: #000;
+}
+
 /* ==========================================
    MOBILE RESPONSIVE FIXES
    ========================================== */
@@ -818,7 +1074,6 @@ a:hover .underline {
 
   .menu {
     display: flex;
-    /* position: fixed; */
     width: 100%;
     justify-content: flex-end;
     padding-right: 1rem;
@@ -852,7 +1107,8 @@ a:hover .underline {
 
   .aboutDiv h1,
   .skillDiv h1,
-  .projectDiv h1 {
+  .projectDiv h1,
+  .socialDiv h1 {
     font-size: 4.5rem;
     text-align: center;
     padding: 0 1rem;
@@ -949,6 +1205,20 @@ a:hover .underline {
   .skill-box {
     height: auto;
   }
+
+  .page-5 {
+    height: auto;
+    padding: 40px 20px;
+  }
+  .contact-container {
+    flex-direction: column;
+    gap: 50px;
+    align-items: flex-start;
+  }
+  .work-together-txt {
+    font-size: 3.5rem;
+    text-align: left;
+  }
 }
 
 @media (max-width: 480px) {
@@ -966,7 +1236,8 @@ a:hover .underline {
 
   .aboutDiv h1,
   .skillDiv h1,
-  .projectDiv h1 {
+  .projectDiv h1,
+  .socialDiv h1 {
     font-size: 3.2rem;
   }
 
