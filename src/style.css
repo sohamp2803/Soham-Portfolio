@@ -794,6 +794,9 @@ a:hover .underline {
    ========================================== */
 
 @media (max-width: 768px) {
+  .cursor {
+    display: none;
+  }
   .nav {
     flex-direction: column;
     height: auto;
@@ -949,6 +952,9 @@ a:hover .underline {
 }
 
 @media (max-width: 480px) {
+  .cursor {
+    display: none;
+  }
   .hero-h1 {
     font-size: 4rem;
     letter-spacing: 2px;
