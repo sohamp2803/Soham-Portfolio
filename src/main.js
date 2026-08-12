@@ -181,6 +181,12 @@ nav.addEventListener("mouseleave", function () {
   });
 });
 
+btn.addEventListener("click", function () {
+  document.querySelector("#p5").scrollIntoView({
+    behavior: "smooth",
+  });
+});
+
 //------------------------------------------------------------
 // 5. Button Interactive Animation
 //------------------------------------------------------------
@@ -608,6 +614,13 @@ mobileSkills.addEventListener("click", function () {
 mobileProjects.addEventListener("click", function () {
   menuTl.reverse();
   document.querySelector("#p4").scrollIntoView({
+    behavior: "smooth",
+  });
+});
+
+mobileContactme.addEventListener("click", function () {
+  menuTl.reverse();
+  document.querySelector("#p5").scrollIntoView({
     behavior: "smooth",
   });
 });
