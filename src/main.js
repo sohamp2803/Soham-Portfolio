@@ -660,7 +660,7 @@ p4Title.addEventListener("mouseleave", function () {
 //------------------------------------------------------------
 let projectCards = document.querySelectorAll(".pro-1");
 
-projectCards.forEach((card, index) => {
+projectCards.forEach((card) => {
   let cardImg = card.querySelector(".pro-1-img img");
 
   gsap.from(card, {
@@ -771,6 +771,128 @@ p5Title.addEventListener("mouseleave", function () {
     background: "white",
   });
 });
+//------------------------------------------------------------
+// Page 5 Content & Contact Elements Timeline Animation
+//------------------------------------------------------------
+let page5Tl = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".page-5",
+    start: "top 60%",
+    end: "+=50%",
+    scrub: 1,
+    toggleActions: "play none none none",
+  },
+});
 
-let page5Tl = gsap.timeline();
+page5Tl
+  .fromTo(
+    ".contact-main-heading",
+    {
+      y: 40,
+      opacity: 0,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 0.8,
+      ease: "power3.out",
+    },
+  )
+  .fromTo(
+    ".contact-item",
+    {
+      y: 30,
+      opacity: 0,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 0.6,
+      stagger: 0.12,
+      ease: "power3.out",
+    },
+    "-=0.4",
+  )
+  .fromTo(
+    ".social-icon-box",
+    { scale: 0.5, opacity: 0 },
+    {
+      scale: 1,
+      opacity: 1,
+      duration: 0.5,
+      stagger: 0.1,
+      ease: "back.out(1.7)",
+    },
+    "-=0.3",
+  )
+  .fromTo(
+    ".resume-btn",
+    {
+      y: 20,
+      opacity: 0,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: "power3.out",
+    },
+    "-=0.3",
+  )
+  .fromTo(
+    ".work-together-txt",
+    {
+      x: 40,
+      opacity: 0,
+    },
+    {
+      x: 0,
+      opacity: 1,
+      duration: 0.8,
+      ease: "power3.out",
+    },
+    "-=0.6",
+  );
 
+//------------------------------------------------------------
+// Footer Animation (Fixed & Debug Ready)
+//------------------------------------------------------------
+let footerTl = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".footer",
+    start: "top top",
+    end: "bottom bottom",
+    toggleActions: "play none none reverse",
+    // markers: true,
+  },
+});
+
+footerTl
+  .fromTo(
+    ".last-upper-txt h1",
+    {
+      y: 150,
+      opacity: 0,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 1.2,
+      ease: "power4.out",
+    },
+  )
+  .fromTo(
+    ".last-lower-txt h1",
+    {
+      y: 100,
+      opacity: 0,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 1.2,
+      ease: "power4.out",
+    },
+    "-=0.8",
+  );

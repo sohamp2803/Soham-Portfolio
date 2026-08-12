@@ -38,6 +38,11 @@
   src: url(./assets/fonts/BrittanySignature.ttf);
 }
 
+@font-face {
+  font-family: font9;
+  src: url(./assets/fonts/GreatVibes-Regular.ttf);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -627,7 +632,6 @@ a:hover .underline {
   position: relative;
 }
 
-/* Custom Backgrounds as Provided */
 .page-4 .pro-1:nth-child(2) {
   background: #b2d959;
 }
@@ -1043,6 +1047,74 @@ a:hover .underline {
   height: 100vh;
   width: 100%;
   background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* .last-upper-txt{
+  background-color: #2d336b;
+} */
+
+.last-upper-txt h1 {
+  color: white;
+  font-family: font3;
+  font-size: 18rem;
+  letter-spacing: 13px;
+}
+
+.last-lower-txt {
+  /* color: white; */
+  color: #9ad872;
+  position: absolute;
+  top: 55%;
+  left: 50%;
+}
+
+.last-lower-txt h1 {
+  font-family: font9;
+  font-size: 13rem;
+  font-weight: 200;
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer .sparkle {
+  color: #9ad872;
+}
+
+.footer .footer-s1 {
+  top: 20%;
+  left: 15%;
+  font-size: 2.2rem;
+  animation: pulse 3s infinite ease-in-out alternate;
+}
+
+.footer .footer-s2 {
+  top: 70%;
+  left: 20%;
+  font-size: 1.8rem;
+  animation: pulse 2.2s infinite ease-in-out alternate;
+}
+
+.footer .footer-s3 {
+  top: 25%;
+  left: 80%;
+  font-size: 2rem;
+  animation: rotatePulse 5s infinite linear;
+}
+
+.footer .footer-s4 {
+  top: 75%;
+  left: 85%;
+  font-size: 1.6rem;
+  animation: pulse 1.8s infinite ease-in-out alternate;
 }
 
 /* ==========================================
@@ -1219,6 +1291,16 @@ a:hover .underline {
     font-size: 3.5rem;
     text-align: left;
   }
+  .last-upper-txt h1 {
+    font-size: 8rem !important;
+    letter-spacing: 5px !important;
+  }
+  .last-lower-txt h1 {
+    font-size: 6rem !important;
+  }
+  .last-lower-txt {
+    top: 53% !important;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1266,5 +1348,11 @@ a:hover .underline {
 
   .pro-1-img {
     height: 200px;
+  }
+  .last-upper-txt h1 {
+    font-size: 5rem !important;
+  }
+  .last-lower-txt h1 {
+    font-size: 4rem !important;
   }
 }
