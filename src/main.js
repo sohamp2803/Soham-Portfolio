@@ -869,15 +869,14 @@ page5Tl
   );
 
 //------------------------------------------------------------
-// Footer Animation (Fixed & Debug Ready)
+// Footer Animation (Scrub Enabled)
 //------------------------------------------------------------
 let footerTl = gsap.timeline({
   scrollTrigger: {
     trigger: ".footer",
-    start: "top top",
-    end: "bottom bottom",
-    toggleActions: "play none none reverse",
-    // markers: true,
+    start: "top 80%",
+    end: "bottom+=200 bottom",
+    scrub: 1.5,
   },
 });
 
@@ -891,8 +890,7 @@ footerTl
     {
       y: 0,
       opacity: 1,
-      duration: 1.2,
-      ease: "power4.out",
+      ease: "power2.out",
     },
   )
   .fromTo(
@@ -904,8 +902,7 @@ footerTl
     {
       y: 0,
       opacity: 1,
-      duration: 1.2,
-      ease: "power4.out",
+      ease: "power2.out",
     },
-    "-=0.8",
+    "-=0.3",
   );
