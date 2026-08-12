@@ -173,6 +173,22 @@ a:hover .underline {
   font-size: 2.5rem;
   color: white;
   cursor: pointer;
+  display: inline-block;
+}
+
+.menu-box h3::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #fff;
+  transition: width 0.3s ease-in-out;
+}
+
+.menu-box h3:hover::after {
+  width: 100%;
 }
 
 .menu-box span {
@@ -798,18 +814,23 @@ a:hover .underline {
 
   .menu {
     display: flex;
+    /* position: fixed; */
     width: 100%;
     justify-content: flex-end;
     padding-right: 1rem;
   }
 
   .hero-h1 {
-    font-size: 5.5rem;
+    font-size: 6rem;
     letter-spacing: 5px;
   }
 
+  #span-port {
+    font-size: 6rem;
+  }
+
   .hero-h2 {
-    font-size: 2.2rem;
+    font-size: 4rem;
     position: absolute;
     top: 78%;
     left: 50%;
@@ -822,7 +843,7 @@ a:hover .underline {
   }
 
   .chibi-img img {
-    width: 14rem;
+    width: 15.3rem !important;
   }
 
   .aboutDiv h1,

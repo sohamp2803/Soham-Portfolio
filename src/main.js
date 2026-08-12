@@ -586,6 +586,32 @@ closeBtn.addEventListener("click", function () {
   menuTl.reverse();
 });
 
+let mobileAboutme = document.querySelector("#mobile-about");
+let mobileSkills = document.querySelector("#mobile-skills");
+let mobileProjects = document.querySelector("#mobile-projects");
+let mobileContactme = document.querySelector("#mobile-contact");
+
+mobileAboutme.addEventListener("click", function () {
+  menuTl.reverse();
+  document.querySelector("#p2").scrollIntoView({
+    behavior: "smooth",
+  });
+});
+
+mobileSkills.addEventListener("click", function () {
+  menuTl.reverse();
+  document.querySelector("#p3").scrollIntoView({
+    behavior: "smooth",
+  });
+});
+
+mobileProjects.addEventListener("click", function () {
+  menuTl.reverse();
+  document.querySelector("#p4").scrollIntoView({
+    behavior: "smooth",
+  });
+});
+
 let page4TlTitle = gsap.timeline({
   scrollTrigger: {
     trigger: ".page-4-title",
