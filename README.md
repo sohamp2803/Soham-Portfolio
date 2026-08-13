@@ -28,13 +28,18 @@ apply it to a real-world project.
 
 ## 🛠️ Tech Stack
 
--   **HTML5** --- Page structure
--   **CSS3** --- Styling and responsive design
--   **JavaScript** --- Interactions and functionality
--   **GSAP** --- Animations
--   **ScrollTrigger** --- Scroll-based animations
--   **Git & GitHub** --- Version control
--   **Vercel** --- Deployment
+
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=html" alt="HTML5" width="50" height="50" />
+  <img src="https://skillicons.dev/icons?i=css" alt="CSS3" width="50" height="50" />
+  <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="50" height="50" />
+  <img src="https://skillicons.dev/icons?i=gsap" alt="GSAP" width="50" height="50" />
+  <img src="https://skillicons.dev/icons?i=git" alt="Git" width="50" height="50" />
+  <img src="https://skillicons.dev/icons?i=github" alt="GitHub" width="50" height="50" />
+  <img src="https://skillicons.dev/icons?i=vercel" alt="Vercel" width="50" height="50" />
+</p>
+
+**HTML5** · **CSS3** · **JavaScript** · **GSAP** · **ScrollTrigger** · **Git** · **GitHub** · **Vercel**
 
 ## ⚡ GSAP Concepts Used
 
