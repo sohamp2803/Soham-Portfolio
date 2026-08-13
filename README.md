@@ -82,6 +82,7 @@ to:
 
 ## 📸 Preview
 
+<img width="1916" height="974" alt="Screenshot 2026-08-13 102929" src="https://github.com/user-attachments/assets/68930866-472f-4bd8-95af-8118b9d85ab9" />
 
 
 ## 🙌 Acknowledgements
