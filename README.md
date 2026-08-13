@@ -92,7 +92,7 @@ and build real projects.
 
 -   Portfolio: https://my-portfolio-two-gilt-24.vercel.app/
 -   GitHub: https://github.com/sohamp2803
--   LinkedIn: Add your LinkedIn profile link here
+-   LinkedIn: www.linkedin.com/in/sohamparmar28
 
 ------------------------------------------------------------------------
 
