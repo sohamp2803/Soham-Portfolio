@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Environment secrets & uploads
+.env
+server/.env
+server/uploads/*
+!server/uploads/.gitkeep
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

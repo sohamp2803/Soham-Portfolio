@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 @font-face {
   font-family: font1;
   src: url(./assets/fonts/Gilroy-Light.otf);
@@ -43,34 +45,85 @@
   src: url(./assets/fonts/GreatVibes-Regular.ttf);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  :root {
+    --bg-primary: #000000;
+    --bg-page: #0b0b0b;
+    --bg-surface: #1a1a1a;
+    --accent-primary: #9ad872;
+    --accent-secondary: #8a2be2;
+    --accent-blue: #0000ff;
+    --marquee-bg: #ffffff;
+    --marquee-text: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --font-display: font3;
+    --font-heading: font2;
+    --font-body: font5;
+    --font-script: font4;
+    --font-signature: font8;
+    --font-footer-script: font9;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    width: 100%;
+    background-color: var(--bg-primary);
+    user-select: none;
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  #root,
+  #app {
+    height: 100%;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 2em;
+    font-weight: bold;
+  }
+
+  h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+  }
+
+  h3 {
+    font-size: 1.17em;
+    font-weight: bold;
+  }
 }
 
-html,
-body {
-  height: 100%;
-  width: 100%;
-  background-color: black;
-  scroll-behavior: smooth;
-  user-select: none;
+.admin-font {
+  font-family: font1, system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body::-webkit-scrollbar {
-  display: none;
-}
-
-#app {
-  height: 100%;
-  width: 100%;
+.admin-font input,
+.admin-font textarea,
+.admin-font select,
+.admin-font button {
+  font-family: font1, system-ui, -apple-system, sans-serif;
 }
 
 .page-1 {
   height: 100%;
   width: 100%;
-  color: white;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
   padding: 2rem;
   opacity: 0;
 }
@@ -79,6 +132,8 @@ body::-webkit-scrollbar {
   height: 20px;
   width: 20px;
   position: fixed;
+  top: 0;
+  left: 0;
   pointer-events: none;
   border-radius: 50%;
   background-color: white;
@@ -94,7 +149,7 @@ body::-webkit-scrollbar {
 }
 
 .logo {
-  font-family: font3;
+  font-family: var(--font-display);
   letter-spacing: 2px;
   user-select: none;
   cursor: pointer;
@@ -107,11 +162,11 @@ body::-webkit-scrollbar {
 
 .links a {
   text-decoration: none;
-  font-family: font2;
+  font-family: var(--font-heading);
   font-size: 1.3rem;
   user-select: none;
   cursor: pointer;
-  color: white;
+  color: var(--text-primary);
   position: relative;
   display: inline-block;
   padding-bottom: 9px;
@@ -124,10 +179,11 @@ body::-webkit-scrollbar {
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: blue;
+  background-color: var(--accent-blue);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.4s ease;
+  text-decoration: none;
 }
 
 a:hover .underline {
@@ -145,6 +201,8 @@ a:hover .underline {
   cursor: pointer;
   outline: none;
   border: none;
+  background-color: white;
+  color: black;
 }
 
 .menu {
@@ -180,6 +238,7 @@ a:hover .underline {
   color: white;
   cursor: pointer;
   display: inline-block;
+  position: relative;
 }
 
 .menu-box h3::after {
@@ -223,21 +282,21 @@ a:hover .underline {
 .hero-h1 {
   text-align: center;
   font-size: 19rem;
-  font-family: font3;
+  font-family: var(--font-display);
   letter-spacing: 20px;
   color: transparent;
-  -webkit-text-stroke: 2px white;
+  -webkit-text-stroke: 2px var(--text-primary);
 }
 
 .hero-h2 {
   display: flex;
   justify-content: flex-end;
-  font-family: font4;
+  font-family: var(--font-script);
   font-size: 5rem;
   position: absolute;
   left: 68%;
   top: 73%;
-  color: blueviolet;
+  color: var(--accent-secondary);
   font-weight: 200;
   user-select: none;
   cursor: pointer;
@@ -290,11 +349,11 @@ a:hover .underline {
 .marquee-section {
   width: 100%;
   overflow: hidden;
-  background-color: white;
+  background-color: var(--marquee-bg);
   white-space: nowrap;
   padding: 20px 0;
-  border-top: 2px solid white;
-  border-bottom: 2px solid white;
+  border-top: 2px solid var(--marquee-bg);
+  border-bottom: 2px solid var(--marquee-bg);
 }
 
 .marquee-track {
@@ -305,9 +364,9 @@ a:hover .underline {
 
 .marquee-track span {
   font-size: 6rem;
-  font-family: font3;
+  font-family: var(--font-display);
   color: transparent;
-  -webkit-text-stroke: 2px black;
+  -webkit-text-stroke: 2px var(--marquee-text);
   margin-right: 40px;
   text-transform: uppercase;
 }
@@ -371,7 +430,7 @@ a:hover .underline {
 .page-2 {
   width: 100%;
   height: 100%;
-  background-color: #0b0b0b;
+  background-color: var(--bg-page);
   padding: 0 50px;
   display: flex;
   align-items: center;
@@ -383,7 +442,11 @@ a:hover .underline {
   height: 100%;
   width: 100%;
   border-radius: 30px;
-  background: linear-gradient(to right, #1a1a1a 50%, #1a1a1a 50%);
+  background: linear-gradient(
+    to right,
+    var(--bg-surface) 50%,
+    var(--bg-surface) 50%
+  );
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -405,8 +468,8 @@ a:hover .underline {
 }
 
 .text-content {
-  color: white;
-  font-family: font3;
+  color: var(--text-primary);
+  font-family: var(--font-display);
   max-width: 600px;
   user-select: none;
 }
@@ -415,7 +478,7 @@ a:hover .underline {
   margin: 0;
   margin-left: 0;
   text-align: center;
-  font-family: font5;
+  font-family: var(--font-body);
   font-size: 1.3rem;
   line-height: 1.6;
 }
@@ -429,8 +492,8 @@ a:hover .underline {
 }
 
 .p2-upper-txt h1 {
-  color: white;
-  font-family: font8;
+  color: var(--text-primary);
+  font-family: var(--font-signature);
   font-size: 3rem;
   white-space: nowrap;
 }
@@ -460,19 +523,21 @@ a:hover .underline {
 }
 
 .page-3 {
-  height: 100%;
+  min-height: 100vh;
+  height: auto;
   width: 100%;
-  background-color: black;
-  padding: 4rem 6rem;
+  background-color: var(--bg-primary);
+  padding: 4rem 6rem 5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 2rem;
 }
 
 .header-txt h1 {
   font-size: 6rem;
-  color: white;
-  font-family: font2;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
   user-select: none;
   cursor: pointer;
   position: relative;
@@ -481,8 +546,10 @@ a:hover .underline {
 }
 
 .devicons {
-  height: 20%;
+  min-height: 5rem;
+  height: auto;
   display: flex;
+  flex-wrap: wrap;
   gap: 2rem;
   align-items: center;
   margin: 10px 0;
@@ -537,7 +604,7 @@ a:hover .underline {
 }
 
 .skill-box {
-  height: 90%;
+  height: 100%;
   background: transparent;
   border: 1px solid #222;
   border-radius: 20px;
@@ -550,15 +617,15 @@ a:hover .underline {
 
 .skill-box:hover {
   transform: translateY(-10px);
-  border-color: blue;
+  border-color: var(--accent-blue);
 }
 
 .skill-box h3 {
-  color: #fff;
-  font-family: font5;
+  color: var(--text-primary);
+  font-family: var(--font-body);
   font-size: 1.5rem;
   margin-bottom: 20px;
-  border-bottom: 2px solid blue;
+  border-bottom: 2px solid var(--accent-blue);
   padding-bottom: 10px;
 }
 
@@ -568,8 +635,8 @@ a:hover .underline {
 }
 
 .skill-box ul li {
-  color: #ccc;
-  font-family: font5;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
   font-size: 1.1rem;
   margin-bottom: 12px;
   position: relative;
@@ -578,7 +645,7 @@ a:hover .underline {
 
 .skill-box ul li::before {
   content: "•";
-  color: blue;
+  color: var(--accent-blue);
   position: absolute;
   left: 0;
   font-weight: bold;
@@ -623,7 +690,7 @@ a:hover .underline {
   width: 100%;
   height: auto;
   min-height: 100vh;
-  background-color: #0b0b0b;
+  background-color: var(--bg-page);
   padding: 100px 50px 150px 50px;
   display: flex;
   flex-direction: column;
@@ -673,9 +740,9 @@ a:hover .underline {
   border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 0 50px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(10px);
   z-index: 10;
   will-change: transform, opacity;
+  transform: translateZ(0);
 }
 
 .pro-1-content {
@@ -730,14 +797,12 @@ a:hover .underline {
   text-decoration: none;
   border-radius: 50px;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.3);
   border: 1px solid rgba(0, 0, 0, 0.2);
   color: #111;
   font-weight: 700;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .btn-live:hover,
@@ -782,12 +847,12 @@ a:hover .underline {
 }
 
 #p4-headertxt {
-  color: white;
+  color: var(--text-primary);
   position: absolute;
   left: 50%;
   top: 30px;
   transform: translateX(-50%);
-  font-family: font8;
+  font-family: var(--font-signature);
   font-size: 3rem;
   white-space: nowrap;
   z-index: 10;
@@ -796,7 +861,7 @@ a:hover .underline {
 .page-5-title {
   height: 100vh;
   width: 100%;
-  background-color: #9ad872;
+  background-color: var(--accent-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -834,7 +899,7 @@ a:hover .underline {
   height: 100%;
   width: 100%;
   position: relative;
-  background-color: #0b0b0b;
+  background-color: var(--bg-page);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -980,11 +1045,11 @@ a:hover .underline {
 
 .sparkle {
   position: absolute;
-  color: #9ad872;
+  color: var(--accent-primary);
   pointer-events: none;
   z-index: 5;
   opacity: 0.7;
-  filter: drop-shadow(0 0 8px #9ad872);
+  filter: drop-shadow(0 0 8px var(--accent-primary));
   will-change: transform;
 }
 
@@ -1046,47 +1111,38 @@ a:hover .underline {
 .footer {
   height: 100vh;
   width: 100%;
-  background: #000;
+  background: var(--bg-primary);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   position: relative;
+  overflow: hidden;
   z-index: 10;
 }
 
-/* .last-upper-txt{
-  background-color: #2d336b;
-} */
-
 .last-upper-txt h1 {
-  color: white;
-  font-family: font3;
+  color: var(--text-primary);
+  font-family: var(--font-display);
   font-size: 18rem;
   letter-spacing: 13px;
 }
 
 .last-lower-txt {
-  /* color: white; */
-  color: #9ad872;
+  color: var(--accent-primary);
   position: absolute;
   top: 55%;
   left: 50%;
 }
 
 .last-lower-txt h1 {
-  font-family: font9;
+  font-family: var(--font-footer-script);
   font-size: 13rem;
   font-weight: 200;
 }
 
-.footer {
-  position: relative;
-  overflow: hidden;
-}
-
 .footer .sparkle {
-  color: #9ad872;
+  color: var(--accent-primary);
 }
 
 .footer .footer-s1 {
