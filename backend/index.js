@@ -33,7 +33,11 @@ app.use(
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
       const normalized = origin.replace(/\/+$/, "");
-      if (allowedOrigins.includes("*") || allowedOrigins.includes(normalized)) {
+      if (
+        allowedOrigins.includes("*") ||
+        allowedOrigins.includes(normalized) ||
+        /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized)
+      ) {
         return callback(null, true);
       }
       return callback(new Error(`CORS blocked for origin: ${origin}`));
