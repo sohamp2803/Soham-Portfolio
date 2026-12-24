@@ -14,9 +14,10 @@ dist-ssr
 
 # Environment secrets & uploads
 .env
-server/.env
-server/uploads/*
-!server/uploads/.gitkeep
+frontend/.env
+backend/.env
+backend/uploads/*
+!backend/uploads/.gitkeep
 
 # Editor directories and files
 .vscode/*

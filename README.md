@@ -1,4 +1,4 @@
-﻿# Soham Parmar — Dynamic React Portfolio & CMS
+# Soham Parmar — Dynamic React Portfolio & CMS
 
 A modern, animated personal portfolio migrated to **React 19 + Vite + Tailwind CSS v4**, powered by **GSAP ScrollTrigger**, **Lenis** smooth scrolling, and a full-stack **Admin CMS** backed by **Express.js & MongoDB**.
 
@@ -72,52 +72,53 @@ Every section, image, project card (with drag-and-drop / arrow reordering and au
 
 ```text
 Soham-Portfolio/
-├── public/                     # Static assets (favicon, resume.pdf, gsap.png)
-├── server/                     # Express + MongoDB CMS backend
-│   ├── index.js                # Server entry, MongoDB connection, auto-seeding
+├── frontend/                   # React 19 + Vite + Tailwind CSS v4 frontend
+│   ├── public/                 # Static assets (favicon, resume.pdf, gsap.png)
+│   ├── src/
+│   │   ├── animations/         # GSAP hero, ScrollTrigger & cursor helpers
+│   │   ├── assets/             # Bundled custom fonts (9) & project/hero photos
+│   │   ├── components/         # Cursor, Preloader, Navbar, MobileMenu, ProjectCard, Footer
+│   │   │   └── admin/          # ProtectedRoute, AdminFields & dashboard tabs
+│   │   ├── context/            # PortfolioContext & AuthContext
+│   │   ├── data/               # Default seed data, font list & contrast helpers
+│   │   ├── hooks/              # useLenis smooth scrolling hook
+│   │   ├── pages/              # PortfolioPage, AdminLogin, AdminDashboard
+│   │   ├── sections/           # Hero, Marquee, About, Skills, Projects, Contact
+│   │   ├── App.jsx             # React Router routes
+│   │   ├── index.css           # Tailwind v4 + custom CSS variables & animations
+│   │   └── main.jsx            # React root mount
+│   ├── index.html
+│   ├── vite.config.js          # React, Tailwind v4 & /api /uploads proxy
+│   └── package.json
+├── backend/                    # Express + MongoDB CMS backend
 │   ├── middleware/auth.js      # JWT verification middleware
 │   ├── models/                 # Mongoose schemas (Admin, Portfolio)
 │   ├── routes/                 # /api/auth, /api/portfolio, /api/upload
 │   ├── seed/defaultPortfolio.js
+│   ├── uploads/                # Uploaded images & resume PDFs (gitignored)
+│   ├── index.js                # Server entry, MongoDB connection, auto-seeding
 │   ├── .env.example            # Environment variable template
 │   └── package.json
-├── src/
-│   ├── animations/             # GSAP hero, ScrollTrigger & cursor helpers
-│   ├── assets/                 # Bundled custom fonts (9) & project/hero photos
-│   ├── components/             # Cursor, Preloader, Navbar, MobileMenu, ProjectCard, Footer
-│   │   └── admin/              # ProtectedRoute, AdminFields & dashboard tabs
-│   ├── context/                # PortfolioContext & AuthContext
-│   ├── data/                   # Default seed data, font list & contrast helpers
-│   ├── hooks/                  # useLenis smooth scrolling hook
-│   ├── pages/                  # PortfolioPage, AdminLogin, AdminDashboard
-│   ├── sections/               # Hero, Marquee, About, Skills, Projects, Contact
-│   ├── App.jsx                 # React Router routes
-│   ├── index.css               # Tailwind v4 + custom CSS variables & animations
-│   └── main.jsx                # React root mount
-├── vite.config.js              # React, Tailwind v4 & /api /uploads proxy
-└── package.json
+├── .gitignore
+├── package.json                # Root runner scripts for frontend & backend
+└── README.md
 ```
 
 ---
 
 ## Local Setup
 
-### 1. Clone & install frontend dependencies
+### 1. Clone & install dependencies
 
 ```bash
 git clone https://github.com/sohamp2803/Soham-Portfolio.git
 cd Soham-Portfolio
-npm install
+npm run install:all
 ```
 
-### 2. Install & configure the backend
+### 2. Configure the backend
 
-```bash
-cd server
-npm install
-```
-
-Create `server/.env` from `server/.env.example`:
+Create `backend/.env` from `backend/.env.example`:
 
 ```env
 PORT=5001
@@ -130,7 +131,7 @@ CLIENT_ORIGIN=http://localhost:5173
 
 ### 3. Run both servers
 
-Make sure MongoDB is running (local or MongoDB Atlas URI in `server/.env`).
+Make sure MongoDB is running (local or MongoDB Atlas URI in `backend/.env`).
 
 **Terminal 1 — Backend API (`http://localhost:5001`):**
 ```bash
