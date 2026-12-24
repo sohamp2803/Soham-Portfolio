@@ -1,3 +1,4 @@
+import { mediaUrl } from "../config/api";
 import chibiImg from "../assets/photos/chibi.png";
 import aboutImg from "../assets/photos/2.png";
 import pikachuImg from "../assets/photos/Pikachu.png";
@@ -305,7 +306,7 @@ export const DEFAULT_PORTFOLIO = {
 
 export function resolveImage(url, fallbackKey) {
   if (url && typeof url === "string" && url.trim().length > 0) {
-    return url;
+    return mediaUrl(url);
   }
   return FALLBACK_IMAGES[fallbackKey] || "";
 }

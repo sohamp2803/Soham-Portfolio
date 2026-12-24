@@ -7,6 +7,7 @@ import {
   TextArea,
   TextInput,
 } from "../AdminFields";
+import { apiUrl } from "../../../config/api";
 import { getAutoTextColor, resolveImage } from "../../../data/portfolioData";
 
 export function BrandingTab({ draft, updateSection }) {
@@ -963,7 +964,7 @@ export function SettingsTab({ token, onReset, resetting }) {
   const onChangePassword = async (values) => {
     setStatus({ type: "", message: "" });
     try {
-      const res = await fetch("/api/auth/change-password", {
+      const res = await fetch(apiUrl("/api/auth/change-password"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

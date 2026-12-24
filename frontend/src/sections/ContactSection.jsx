@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { mediaUrl } from "../config/api";
 import { usePortfolio } from "../context/PortfolioContext";
 import { expandCursor, resetCursor } from "../animations/cursorHelpers";
 
@@ -82,7 +83,7 @@ export default function ContactSection() {
 
             <div className="resume-buttons">
               <a
-                href={contact.resumeViewUrl || "/resume.pdf"}
+                href={mediaUrl(contact.resumeViewUrl || "/resume.pdf")}
                 target="_blank"
                 rel="noreferrer"
                 className="resume-btn"
@@ -90,7 +91,7 @@ export default function ContactSection() {
                 View Resume
               </a>
               <a
-                href={contact.resumeDownloadUrl || "/resume.pdf"}
+                href={mediaUrl(contact.resumeDownloadUrl || "/resume.pdf")}
                 download
                 className="resume-btn"
               >

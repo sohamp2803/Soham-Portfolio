@@ -6,6 +6,8 @@ import {
   useState,
 } from "react";
 
+import { apiUrl } from "../config/api";
+
 const TOKEN_KEY = "soham_portfolio_admin_token";
 const AuthContext = createContext(null);
 
@@ -29,7 +31,7 @@ export function AuthProvider({ children }) {
       }
 
       try {
-        const res = await fetch("/api/auth/me", {
+        const res = await fetch(apiUrl("/api/auth/me"), {
           headers: { Authorization: `Bearer ${activeToken}` },
         });
         if (!res.ok) throw new Error("Invalid session");
@@ -49,7 +51,7 @@ export function AuthProvider({ children }) {
   }, [token, verifySession]);
 
   const login = useCallback(async ({ email, password }) => {
-    const res = await fetch("/api/auth/login", {
+    const res = await fetch(apiUrl("/api/auth/login"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),

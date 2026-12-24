@@ -5,6 +5,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { apiUrl } from "../config/api";
 import {
   DEFAULT_PORTFOLIO,
   mergePortfolio,
@@ -56,7 +57,7 @@ export function PortfolioProvider({ children }) {
 
   const fetchPortfolio = useCallback(async () => {
     try {
-      const res = await fetch("/api/portfolio");
+      const res = await fetch(apiUrl("/api/portfolio"));
       if (!res.ok) throw new Error("API unavailable");
       const data = await res.json();
       const merged = mergePortfolio(data.portfolio);
@@ -82,7 +83,7 @@ export function PortfolioProvider({ children }) {
   }, [portfolio.theme, portfolio.branding]);
 
   const savePortfolio = useCallback(async (nextPortfolio, token) => {
-    const res = await fetch("/api/portfolio", {
+    const res = await fetch(apiUrl("/api/portfolio"), {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -102,7 +103,7 @@ export function PortfolioProvider({ children }) {
   }, []);
 
   const resetPortfolio = useCallback(async (token) => {
-    const res = await fetch("/api/portfolio/reset", {
+    const res = await fetch(apiUrl("/api/portfolio/reset"), {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,

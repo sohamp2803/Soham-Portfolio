@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Upload, X } from "lucide-react";
+import { apiUrl } from "../../config/api";
 import { FONT_OPTIONS } from "../../data/portfolioData";
 
 export function FieldLabel({ children, hint }) {
@@ -99,7 +100,7 @@ export function FileUploadField({
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const res = await fetch("/api/upload", {
+      const res = await fetch(apiUrl("/api/upload"), {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,

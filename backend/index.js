@@ -23,9 +23,21 @@ const PORT = process.env.PORT || 5001;
 const MONGODB_URI =
   process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/soham_portfolio";
 
+const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
+  .split(",")
+  .map((o) => o.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, "");
+      if (allowedOrigins.includes("*") || allowedOrigins.includes(normalized)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
   })
 );
@@ -84,7 +96,7 @@ async function start() {
   } catch (err) {
     console.error("MongoDB connection failed:", err.message);
     console.error(
-      "Make sure MongoDB is running locally or update MONGODB_URI in server/.env"
+      "Make sure MongoDB is running locally or update MONGODB_URI in backend/.env"
     );
   }
 
